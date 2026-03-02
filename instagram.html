@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/e6dc04f9b3.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          scrollbar-width: none;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+        }
+        
+        html, body {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+        }
+        .wrapper{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .insta-container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            /* border-radius: 30px; */
+            /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+            /* background-color: red; */
+        }
+        .left-container{
+            width: 20%;
+            height: 100%;
+            /* border-right: 1px solid #000; */
+            background-color: white;
+            padding: 5px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .instaLogo{
+            width: 100%;
+        }
+        .instalogoimage{
+            width: 200px;
+
+        }
+
+        .profile-container{
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap:4px;
+            /* margin-top: 10px; */
+        }
+        .profileimage img{
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 100px;
+        }
+        .profilename{
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .profileid{
+            font-size: 15px;
+            color: gray;
+        }
+        .stats{
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: space-around;
+            /* margin-top: 20px; */
+        }
+        .stat{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .statsnumber{
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .story-highlights{
+            width: 100%;
+            /* padding: 0 5px; */
+            display: flex;
+            flex-direction: column;
+            gap:5px;
+        }
+        .head{
+            padding:5px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .highlights{
+            width: 100%;
+            display: flex;
+            overflow-x: auto;
+            gap:5px;
+            scrollbar-width: none;
+        }
+        .highlight-div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+            gap:2px;
+            
+        }
+        .highlight{
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            /* overflow:hidden; */
+            background-color: rgb(164, 164, 164);
+            border: 1px solid gray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .highlight img{
+            width: 100%;
+            height: 100%;
+            border-radius: 50px;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+        .highlightname{
+            font-size: 14px;
+        }
+
+        .navigation{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap:20px;
+            padding: 0 10px;
+        }
+        .nav-item{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-item i{
+            font-size: 20px;
+            cursor:pointer;
+        }
+        .nav-item p{
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .logout-div{
+            width: 100%;
+            margin-top: auto;
+            padding: 0 10px 20px 10px;
+        }
+
+
+        .right-container{
+            width: 80%;
+            /* height: 100%; */
+            display: flex;
+            flex-direction: column;
+            background-color: #dddddd;
+            border-radius: 30px;
+            margin: 10px ;
+        }
+        .topnav{
+            width: 100%;
+            height: 60px;
+            /* border-bottom: 1px solid #ddd; */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px 0px;
+        }
+
+        .navleft-container{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .navleft-container input{
+            width: 50%;
+            height: 35px;
+            /* border: 1px solid #ccc; */
+            border-radius: 20px;
+            padding: 2px 0 0 15px;
+            outline: none;
+            border: none;
+        }
+        .navright-container{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
+        .navright-container i{
+            font-size: 24px;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+        .navright-container button{
+            /* width: 150px; */
+            /* height: 35px; */
+            padding: 7px 25px 9px ;
+            font-size: 16px;
+            font-weight:500;
+            color: white;
+            border: none;
+            border-radius: 100px;
+            background: linear-gradient(90deg, #F4760F, #EA0772);
+        }
+        .bottomnav{
+            width: 100%;
+            padding:5px 0 5px 15px;
+        }
+        .storyhead{
+            padding:5px;
+            font-weight: bold;
+            font-size: 30px;
+        }
+        .storynav{
+            width: 100%;
+            display: flex;
+            overflow-x: auto;
+            gap:20px;
+            scrollbar-width: none;
+        }
+        .storydiv {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+            gap:5px;
+            
+        }
+        .story{
+            width: 80px;
+            height: 80px;
+            border-radius: 50px;
+            overflow:hidden;
+            background: linear-gradient(#F4760F,#EA0772);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .story img{
+            width: 90%;
+            height: 90%;
+            border-radius: 50px;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+
+        .feed-container{
+            width: 100%;
+            padding: 10px 20px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .feed-head{
+            font-size: 30px;
+            font-weight: bold;
+        }
+        .feeds{
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        @media (width<=1200px) {
+            .feeds{
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+        .feed-card{
+            min-width: 250px;
+            max-width: 350px;
+            background-color: white;
+            border-radius: 10px;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            /* gap: 10px; */
+            padding: 10px 15px;
+        }
+        .postprofile{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            margin-bottom: 10px;
+        }
+        .postprofile img{
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50px;
+            margin-right: 10px;
+        }
+
+        .postUser{
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .postaddress{
+            font-size: 13px;
+            color: gray;
+            font-weight: 400;
+        }
+        .postprofile i{
+            margin-left: auto;
+            margin-right: 5px;
+        }
+        .postimage{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .postimage img{
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .postreactions{
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 5px;
+            margin-bottom: 10px;
+        }
+        .lefticons{
+            display: flex;
+            gap: 15px;
+        }
+        .fa-heart{
+            color: rgb(255, 0, 85);
+        }
+        .postreactions i{
+            font-size:20px;
+        }
+        .likedBy{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 5px;
+            margin-bottom: 2px;
+        }
+        .likedBy img{
+            width: 15px;
+            height: 15px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .text{
+            font-size: 14px;
+        }
+        .postdescription{
+            font-size: 16px;
+            padding: 0 5px;
+            margin-bottom: 5px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="insta-container">
+            <div class="left-container">
+                <div class="instaLogo">
+                    <img class="instalogoimage" src="https://thumbs.dreamstime.com/b/instagram-141049465.jpg" alt="">
+                </div>
+                <div class="profile-container">
+                    <div class="profileimage">
+                        <img src="https://imgs.search.brave.com/WkF6hqD4wNDUYnhwP-KPjBMYQJNYXV_eJJDVPWy0pNM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAxLzczLzc3LzAw/LzM2MF9GXzE3Mzc3/MDA2OF9MUlF5TlVa/UW45V3RReUpvSnNP/RXdLOHF3Qnp5cEJt/MC5qcGc" alt="">
+                    </div>
+                    <div class="profilename">Rohit Sirvi</div>
+                    <div class="profileid">@rohit_seervi_89</div>
+                </div>
+                <div class="stats">
+                    <div class="stat"><div class="statsnumber"> 120 </div><div class="statscategory">Posts</div></div>|
+                    <div class="stat"><div class="statsnumber"> 12.4K </div><div class="statscategory">Followers</div></div>|
+                    <div class="stat"><div class="statsnumber"> 228 </div><div class="statscategory">Following</div></div>
+                </div>
+                <div class="bio-container">
+                    <div class="profilename">Rohit Sirvi</div>
+                    <div class="bio">UI Designer | Traveler | Lifestyle Blogger</div>
+                </div>
+                <div class="story-highlights">
+                    <div class="head">Story Highlights</div>
+                    <div class="highlights">
+                        <div class="highlight-div">
+                            <div class="highlight"><img src="https://imgs.search.brave.com/i6FzjRsbrYY6_8nWBfOiMO_ZKEEz5Qu_Bab-_zoGEOo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMDcv/NjIyLzU2OC9zbWFs/bC9wbHVzLWljb24t/Zm9yLXdlYnNpdGUt/c3ltYm9sLXByZXNl/bnRhdGlvbi1mcmVl/LXZlY3Rvci5qcGc" alt=""></div>
+                            <div class="highlightname">new</div>
+                        </div>
+                        <div class="highlight-div">
+                            <div class="highlight"><img src="https://images.unsplash.com/photo-1572085313466-6710de8d7ba3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Z2FyZGVufGVufDB8fDB8fHww" alt=""></div>
+                            <div class="highlightname">Garden</div>
+                        </div>
+                        <div class="highlight-div">
+                            <div class="highlight"><img src="https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNhbWVyYXxlbnwwfHwwfHx8MA%3D%3D" alt=""></div>
+                            <div class="highlightname">Camera</div>
+                        </div>
+                        <div class="highlight-div">
+                            <div class="highlight"><img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8d2lsZGxpZmV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="highlightname">Wildlife</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <div class="nav-item"><i class="fa-solid fa-house"></i><p>Feed</p></div>
+                    <div class="nav-item"><i class="fa-solid fa-compass"></i><p>Explore</p></div>
+                    <div class="nav-item"><i class="fa-solid fa-video"></i><p>Reels</p></div>
+                    <div class="nav-item"><i class="fa-solid fa-gear"></i><p>Settings</p></div>
+                </div>
+                <div class="logout-div">
+                    <div class="nav-item"><i class="fa-solid fa-right-from-bracket"></i><p>Logout</p></div>
+                </div>
+            </div>
+
+            <div class="right-container">
+                <div class="topnav">
+                    <div class="navleft-container">
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="navright-container">
+                        <i class="fa-regular fa-bell"></i>
+                        <i class="fa-regular fa-comment"></i>
+                        <button>+ Create a post</button>
+                    </div>
+                </div>
+                <div class="bottomnav">
+                    <div class="storyhead">Stories</div>
+                    <div class="storynav">
+                        <div class="storydiv">
+                            <div class="story"><img src="https://imgs.search.brave.com/WkF6hqD4wNDUYnhwP-KPjBMYQJNYXV_eJJDVPWy0pNM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAxLzczLzc3LzAw/LzM2MF9GXzE3Mzc3/MDA2OF9MUlF5TlVa/UW45V3RReUpvSnNP/RXdLOHF3Qnp5cEJt/MC5qcGc" alt=""></div>
+                            <div class="storyuser">You</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D" alt=""></div>
+                            <div class="storyuser">Sarah</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://plus.unsplash.com/premium_photo-1689568126014-06fea9d5d341?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D" alt=""></div>
+                            <div class="storyuser">Rohan</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://imgs.search.brave.com/vDy-zoP20TK6kKcvLx53zkFW3cjqG4RWMHdbzEaoiX0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS1waG90/by9wbmctd29tYW4t/cHJvZmlsZS1waWN0/dXJlLXJvdW5kLWJh/ZGdlLXN0aWNrZXIt/dHJhbnNwYXJlbnQt/YmFja2dyb3VuZF81/Mzg3Ni05NDc4OTUu/anBnP3NlbXQ9YWlz/X2h5YnJpZCZ3PTc0/MCZxPTgw" alt=""></div>
+                            <div class="storyuser">Emily</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D" alt=""></div>
+                            <div class="storyuser">Vikram</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Jessica</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Ananya</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://plus.unsplash.com/premium_photo-1673866484792-c5a36a6c025e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Michael</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1466112928291-0903b80a9466?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">David</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1618641986557-1ecd230959aa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Arjun</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Sophia</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Neha</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt=""></div>
+                            <div class="storyuser">Daniel</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://media.istockphoto.com/id/116192438/photo/one-indian-it-software-engineer-white-collar-worker-computer-people.webp?a=1&b=1&s=612x612&w=0&k=20&c=yCT6pKSUFtfymcCnUzx6SeSqS8yrWLDeVYZH8mOcJ3c=" alt=""></div>
+                            <div class="storyuser">Kabir</div>
+                        </div>
+                        <div class="storydiv">
+                            <div class="story"><img src="https://media.istockphoto.com/id/1303206630/photo/portrait-of-smiling-caucasian-businesswoman-pose-in-office.webp?a=1&b=1&s=612x612&w=0&k=20&c=vXQ6jnbUYRi4qn4GzRGJKDBH3PAezENQzM6b5_6FImI=" alt=""></div>
+                            <div class="storyuser">Olivia</div>
+                        </div>
+                    
+                    
+                    </div>
+                </div>
+                <div class="feed-container">
+                    <div class="feed-head">Feed</div>
+                    <div class="feeds">
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Sony Leena</div>
+                                    <div class="postaddress">Dubai, UAE</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://miro.medium.com/1*MGeGm8sOaf5H_H4Mgw0wSw.jpeg" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                        </div>
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Adam Addisin</div>
+                                    <div class="postaddress">Oklahoma, USA</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTMPN-h6yoy-PgsrK2YoI0XbMo0VgroXvAh4GyXTUFplpWBOgMG" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                            </div>
+                        </div>
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Sony Leena</div>
+                                    <div class="postaddress">Dubai, UAE</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://www.adorama.com/alc/wp-content/uploads/2020/10/professional-photographer-outdoor-feature.jpg" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                            </div>
+                        </div>
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Sony Leena</div>
+                                    <div class="postaddress">Dubai, UAE</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://images.unsplash.com/photo-1475746812396-2b046c18be0e?ixlib=rb-4.1.0" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                            </div>
+                        </div>
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Sony Leena</div>
+                                    <div class="postaddress">Dubai, UAE</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://miro.medium.com/1*MGeGm8sOaf5H_H4Mgw0wSw.jpeg" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                            </div>
+                        </div>
+                        <div class="feed-card">
+                            <div class="postprofile">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="postprofiletext">
+                                    <div class="postUser">Sony Leena</div>
+                                    <div class="postaddress">Dubai, UAE</div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="postimage">
+                                <img src="https://www.kichakatours.com/wp-content/uploads/2019/05/Nairobi-full-day-tour.jpg" alt="">
+                            </div>
+                            <div class="postreactions">
+                                <div class="lefticons">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div class="righticon">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <div>
+                            <div class="likedBy">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2ZpbGV8ZW58MHx8MHx8fDA%3D" alt="">
+                                <div class="text">Liked by <b>Andrew and 360 others</b></div>
+                            </div>
+                            <div class="postdescription">You can never dull my sparkle ✨</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
